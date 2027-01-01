@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiliStudy</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: #f6f7f8;
+    font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-user-select: none; user-select: none;
+  }
+  .box { width: min(620px, 86vw); text-align: center; }
+  .mark { font-size: 13px; letter-spacing: .34em; opacity: .40; margin-bottom: 26px; }
+  form { display: flex; gap: 10px; }
+  input[type=search] {
+    flex: 1; height: 54px; padding: 0 20px; font-size: 17px;
+    border: 1px solid #d6d8db; border-radius: 27px; outline: none;
+    background: #fff; color: #18191c;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input[type=search]::placeholder { color: #9aa0a6; }
+  input[type=search]:focus { border-color: #00a1d6; box-shadow: 0 0 0 3px rgba(0,161,214,.14); }
+  button {
+    height: 54px; padding: 0 30px; font-size: 16px; cursor: pointer;
+    border: 0; border-radius: 27px; background: #00a1d6; color: #fff;
+    transition: background .15s;
+  }
+  button:hover { background: #00b5ef; }
+  button:active { background: #0091c2; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #17181a; }
+    input[type=search] { background: #232427; border-color: #35373b; color: #e7e9eb; }
+    input[type=search]::placeholder { color: #7b8087; }
+  }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="mark">BILISTUDY</div>
+    <form action="https://search.bilibili.com/all" method="get" autocomplete="off">
+      <input type="search" name="keyword" placeholder="搜课程、搜视频" autofocus
+             spellcheck="false" autocapitalize="off" enterkeyhint="search">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+  <script>
+    // 只允许从这一页发起搜索：回车/提交都走标准 GET
+    (function () {
+      var input = document.querySelector('input[name=keyword]');
+      if (input) input.focus();
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { if (input) { input.value = ''; input.focus(); } }
+      });
+    })();
+  </script>
+</body>
+</html>

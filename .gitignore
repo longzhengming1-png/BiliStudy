@@ -1,0 +1,28 @@
+# 本地工具链（.NET SDK / NuGet 缓存 / 临时目录）
+.tooling/
+
+# 构建产物
+src/BiliStudy/bin/
+src/BiliStudy/obj/
+发布版/
+发布版-完整/
+dist/
+runtime/
+
+# 验收产物（截图与报告由 tools/acceptance.mjs 生成）
+artifacts/
+
+# 个人签名证书（由 tools/create-signing-cert.ps1 在本机生成，不随仓库分发）
+tools/BiliStudy-Signing.cer
+
+# 内部工作笔记（不随仓库发布）
+PLAN.md
+PROGRESS.md
+
+# 编辑器 / 系统
+.vs/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+dist-release/

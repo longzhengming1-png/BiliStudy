@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <AssemblyName>BiliStudy</AssemblyName>
+    <RootNamespace>BiliStudy</RootNamespace>
+    <Product>BiliStudy</Product>
+    <AssemblyTitle>BiliStudy</AssemblyTitle>
+    <Company>BiliStudy</Company>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- 默认框架依赖：目标机装过 .NET 8 Desktop Runtime 即可，体积 1.5MB、启动不解压 -->
+    <!-- 需要完全自包含时加 -p:SelfContained=true -p:PublishSingleFile=true 覆盖 -->
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="assets\start.html" LogicalName="BiliStudy.assets.start.html" />
+    <EmbeddedResource Include="assets\guard.js" LogicalName="BiliStudy.assets.guard.js" />
+    <EmbeddedResource Include="assets\rules.default.json" LogicalName="BiliStudy.assets.rules.json" />
+    <EmbeddedResource Include="app.ico" LogicalName="BiliStudy.assets.app.ico" />
+  </ItemGroup>
+
+</Project>

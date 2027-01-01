@@ -1,0 +1,50 @@
+{
+  "version": 6,
+  "startPage": "https://bilistudy.local/start.html",
+  "errorPage": "https://bilistudy.local/error.html",
+
+  // kind 取值：
+  //   always  = 任何时候都放行（起始页、搜索页、登录页、错误页）
+  //   video   = 只允许从「起始页 / 搜索结果页」进入；视频与视频之间禁止互跳，
+  //             但两种情况例外：① 同一视频切分P；② 同一合集（B站 ugc_season）内的视频之间
+  //
+  // 搜索页设为 always 是有意的：从视频页按 Alt+← 退回搜索结果必须能用；
+  // 视频页上没有搜索入口（顶栏搜索框与导航都被隐藏），所以「换视频只能从主页重新搜」仍然成立。
+  "allow": [
+    { "pattern": "^https://bilistudy\\.local/", "kind": "always" },
+    { "pattern": "^https://passport\\.bilibili\\.com/", "kind": "always" },
+    { "pattern": "^https://search\\.bilibili\\.com/", "kind": "always" },
+    { "pattern": "^https://www\\.bilibili\\.com/video/", "kind": "video" },
+    { "pattern": "^https://www\\.bilibili\\.com/bangumi/play/", "kind": "video" }
+  ],
+
+  // 只拦 api.bilibili.com 上的推荐/热搜类接口，绝不碰 www/search 的页面与 CDN
+  "blockedApiHosts": ["api.bilibili.com"],
+  "blockedApiPrefixes": [
+    "/x/web-interface/wbi/index/top/feed/rcmd",
+    "/x/web-interface/index/top/feed/rcmd",
+    "/x/web-interface/ranking/",
+    "/x/web-interface/archive/related",
+    "/x/web-interface/wbi/archive/related",
+    "/x/web-interface/wbi/search/square",
+    "/x/web-interface/wbi/search/default",
+    "/x/v2/search/trending/",
+    "/x/web-interface/online",
+    "/x/web-interface/view/detail/share",
+    "/x/web-interface/view/conclusion/get"
+  ],
+
+  // 按可见文本隐藏（比类名抗改版）。只在文本完全相等且元素不大时命中，误伤面很小。
+  "hideTexts": [
+    "热搜", "热搜榜", "哔哩哔哩热搜", "热门搜索",
+    "搜索发现", "相关搜索", "大家还在搜", "搜索历史",
+    "相关推荐", "大家都在看", "推荐视频", "接下来播放",
+    "热门", "排行榜", "每周必看", "入站必刷"
+  ],
+
+  // 前三层没堵住的兜底样式
+  "css": "html,body{overflow-x:hidden!important} .bpx-player-ending-panel,.bpx-player-ending,.bilibili-player-ending-panel,.bpx-player-ctrl-next,.bilibili-player-video-btn-next,.bpx-player-ctrl-autonext,.bilibili-player-video-btn-auto-play{display:none!important} .bili-video-card:has(a[href*=\"cm.bilibili.com\"]){display:none!important}.video-list>div:has(.bili-video-card a[href*=\"cm.bilibili.com\"]){display:none!important} .ad-report,.strip-ad,.left-banner,.activity-game-list,.activity-game-list-wrap,.search-all-list .activity-game-list{display:none!important}",
+
+  "hideRightColumn": true,
+  "guardInPageLinks": true
+}
