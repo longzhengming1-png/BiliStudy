@@ -60,6 +60,7 @@ Remove-Item (Join-Path $dist 'BiliStudy.exe') -Force -ErrorAction SilentlyContin
 Remove-Item (Join-Path $dist 'BiliStudy.pdb') -Force -ErrorAction SilentlyContinue
 Copy-Item (Join-Path $root 'src\BiliStudy\assets\rules.default.json') (Join-Path $dist 'rules.json') -Force
 Copy-Item (Join-Path $root 'src\BiliStudy\app.ico') (Join-Path $dist 'app.ico') -Force
+Copy-Item (Join-Path $root 'tools\launcher\BiliStudy.vbs') (Join-Path $dist 'BiliStudy.vbs') -Force -ErrorAction SilentlyContinue
 Copy-Item (Join-Path $root 'tools\launcher\启动 BiliStudy.vbs') (Join-Path $dist '启动 BiliStudy.vbs') -Force -ErrorAction SilentlyContinue
 Copy-Item (Join-Path $root 'tools\launcher\首次启动.cmd') (Join-Path $dist '首次启动.cmd') -Force -ErrorAction SilentlyContinue
 

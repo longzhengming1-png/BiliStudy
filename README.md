@@ -48,7 +48,7 @@
 
 1. 安装 [.NET 8 桌面运行时（Windows Desktop Runtime x64）](https://dotnet.microsoft.com/download/dotnet/8.0) 与 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)（Win11 通常已自带 WebView2）。
 2. 从 [Releases](https://github.com/longzhengming1-png/BiliStudy/releases) 下载压缩包并解压到任意目录。
-3. 双击文件夹里的 **`首次启动.cmd`**（或 `启动 BiliStudy.vbs`）：会在桌面创建 `BiliStudy` 快捷方式并启动程序。
+3. 双击文件夹里的 **`首次启动.cmd`**（或 `BiliStudy.vbs`）：会在桌面创建 `BiliStudy` 快捷方式并启动程序。
 4. 之后直接双击桌面的 **BiliStudy** 图标。
 
 > **关于 SmartScreen**：从网上下载的 `.exe` 会被 Windows 打上「来自网络」标记，双击未签名 exe 时 SmartScreen 会拦一次。本项目的桌面快捷方式**直接指向微软签名的 `dotnet.exe`** 来加载 `BiliStudy.dll`，所以即使所有文件都带着网络标记也不会弹拦截——实测通过。发布包里也刻意不放 `BiliStudy.exe`，避免误点。

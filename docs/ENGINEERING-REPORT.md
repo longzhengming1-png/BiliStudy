@@ -156,7 +156,7 @@ B站网页端为「停留时长」而设计：首页信息流、相关推荐、�
 | `tools/make-launcher.ps1` | 21 | 创建桌面快捷方式（直接指向 `dotnet.exe`） |
 | `tools/create-signing-cert.ps1` / `trust-signing-cert.ps1` | 33 / 47 | 可选：自签代码签名证书与信任安装 |
 | `tools/dev.sh` | 37 | 开发循环：停旧实例 → 构建 → 带 CDP 端口启动 |
-| `tools/launcher/启动 BiliStudy.vbs` | — | 备用启动器 + 桌面快捷方式自愈（GBK 编码） |
+| `tools/launcher/BiliStudy.vbs`（兼容别名 `启动 BiliStudy.vbs`） | — | 备用启动器 + 桌面快捷方式自愈（GBK 编码） |
 
 ---
 
@@ -334,9 +334,9 @@ return 当前页面是 Start 或 Search                      # 只允许从起�
 ```
 
 - 发布版**不包含** `BiliStudy.exe`（apphost）——避免误点它再次触发拦截；程序本体是 `BiliStudy.dll`。
-- `启动 BiliStudy.vbs`（GBK）为备用启动器：`wscript.exe` → `dotnet.exe`；同时自愈桌面快捷方式（直接指向 `dotnet.exe`）。
+- `BiliStudy.vbs`（GBK）为备用启动器：`wscript.exe` → `dotnet.exe`；同时自愈桌面快捷方式（直接指向 `dotnet.exe`）。为兼容旧快捷方式，同时保留一个同内容的 `启动 BiliStudy.vbs`。`首次启动.cmd`（纯 ASCII，任意代码页可用）负责去标记、建快捷方式并启动。
 - 部分安全软件会删除「指向 `wscript.exe` 的快捷方式」，所以桌面图标直接指向 `dotnet.exe`，不经过 wscript。
-- 框架依赖发布：约 1.4 MB（含 WebView2 托管 DLL、`WebView2Loader.dll`、`app.ico`、`rules.json`、`启动 BiliStudy.vbs`）；需要 .NET 8 桌面运行时（Windows Desktop Runtime 8.x）与 WebView2 Runtime。
+- 框架依赖发布：约 1.4 MB（含 WebView2 托管 DLL、`WebView2Loader.dll`、`app.ico`、`rules.json`、`BiliStudy.vbs`、`首次启动.cmd`）；需要 .NET 8 桌面运行时（Windows Desktop Runtime 8.x）与 WebView2 Runtime。
 - 可选自包含：`tools/build-and-sign.ps1 -SelfContained` 产出约 66 MB 单文件（免运行时，但仍会被 SmartScreen 拦）。
 - 可选自签代码签名：`tools/create-signing-cert.ps1`（CurrentUser\My）→ `tools/trust-signing-cert.ps1`（需一次管理员）→ `tools/build-and-sign.ps1 -TrustCert`。**默认不签**：未受信任的自签证书会显示「无效签名」，比未签名更糟。
 - 程序每次启动 `TryUnblockSelf()` 删除 `exe` / `dll` / `rules.json` 上的 `Zone.Identifier`（基于 `AppContext.BaseDirectory`，因为 dotnet 宿主下 `ProcessPath` 是 `dotnet.exe`）。
@@ -404,7 +404,7 @@ powershell -ExecutionPolicy Bypass -File tools/make-launcher.ps1
 
 ### 8.3 运行
 
-1. 双击桌面 `BiliStudy` 图标（或运行 `发布版\启动 BiliStudy.vbs` 作为备用启动器）。
+1. 双击桌面 `BiliStudy` 图标（或运行 `发布版\首次启动.cmd` / `发布版\BiliStudy.vbs` 作为备用入口）。
 2. 第一次会要求扫码登录 B站（与网页版一致），登录一次即记住。
 3. 在起始页搜索课程名 → 回车 → 点搜索结果进入视频。
 4. 右侧「视频选集」/「合集」可切换分P或合集内的视频。
@@ -516,7 +516,7 @@ BiliStudy/
     ├── acceptance.mjs  cdp.mjs  dev.sh
     ├── build-and-sign.ps1  make-launcher.ps1
     ├── create-signing-cert.ps1  trust-signing-cert.ps1
-    └── launcher/  启动 BiliStudy.vbs  app.ico
+    └── launcher/  BiliStudy.vbs  首次启动.cmd  app.ico
 ```
 
 ### B. 环境变量（仅开发/自动化）
